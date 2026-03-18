@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reportes Mensuales - IoT</title>
+<link rel="stylesheet" href="vendor/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<style>
+
+    
+.chart-container{background:#fff;border:1px solid #e9e9e7;border-radius:8px;padding:16px;margin:16px 0}
+.chart-title{font-weight:600;margin-bottom:12px;font-size:16px}
+canvas{max-width:100%;height:auto!important}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.stat-card{background:#f7f6f3;border-radius:6px;padding:16px;text-align:center}
+.stat-value{font-size:28px;font-weight:700;color:#0066cc;margin:8px 0}
+.stat-label{font-size:13px;color:#787774}
+.period-selector{margin:16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.period-btn{padding:8px 16px;background:#f7f6f3;border:1px solid #e9e9e7;border-radius:4px;cursor:pointer;font-size:13px}
+.period-btn.active{background:#0066cc;color:#fff;border-color:#0066cc}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="icon">📊</div>
+<h1>Reportes Mensuales</h1>
+</div>
+
+<div class="callout">
+<div class="icon">📅</div>
+<div class="content">
+<strong>Período:</strong> <span id="current-period">Febrero 2026</span><br>
+<strong>Última actualización:</strong> <span id="update-time">--:--</span>
+</div>
+</div>
+
+<div class="period-selector">
+<button class="period-btn" onclick="setPeriod(7)">7 días</button>
+<button class="period-btn active" onclick="setPeriod(30)">30 días</button>
+<button class="period-btn" onclick="setPeriod(90)">90 días</button>
+</div>
+
+<hr>
+
+<h3>📈 Estadísticas del Período</h3>
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-label">Temperatura Promedio</div>
+<div class="stat-value" id="avg-temp">--</div>
+<div class="stat-label">°C</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Humedad Promedio</div>
+<div class="stat-value" id="avg-humidity">--</div>
+<div class="stat-label">%</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Lecturas Totales</div>
+<div class="stat-value" id="total-readings">--</div>
+<div class="stat-label">registros</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Alertas Generadas</div>
+<div class="stat-value" id="total-alerts">--</div>
+<div class="stat-label">eventos</div>
+</div>
+</div>
+
+<hr>
+
+<h3>🌡️ Temperatura</h3>
+<div class="chart-container">
+<div class="chart-title">Evolución de Temperatura (°C)</div>
+<canvas id="tempChart"></canvas>
+</div>
+
+<h3>💧 Humedad</h3>
+<div class="chart-container">
+<div class="chart-title">Niveles de Humedad (%)</div>
+<canvas id="humidityChart"></canvas>
+</div>
+
+<h3>📊 Comparativa Mensual</h3>
+<div class="chart-container">
+<div class="chart-title">Temperatura vs Humedad</div>
+<canvas id="compareChart"></canvas>
+</div>
+
+<hr>
+
+<div style="text-align:center;margin:20px 0">
+<button class="period-btn" onclick="location.href='index.html'">← Volver al Dashboard</button>
+<button class="period-btn" onclick="exportData()">Exportar Datos</button>
+</div>
+</div>
+
+<script src="vendor/chart.min.js"></script>
+<script src="js/reportes.js"></script>
+</body>
+</html>

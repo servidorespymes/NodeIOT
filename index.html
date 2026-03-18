@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IoT Dashboard</title>
+<link rel="stylesheet" href="vendor/style.css">
+</head>
+<body>
+<div class="container">
+<div class="header"><div class="icon">🌐</div><h1>IoT Dashboard</h1></div>
+<h3>📊 Panel de Control</h3>
+<div class="callout">
+<div class="icon">⚡</div>
+<div class="content"><strong>Estado:</strong> Operativo<div class="stats"><strong>Dispositivos:</strong> <span id="devices">0</span> | <strong>Alertas:</strong> <span id="alerts">0</span> | <strong>Actualizado:</strong> <span id="time">--:--</span></div></div>
+</div>
+<hr>
+<h3 onclick="toggleDevices()" style="cursor:pointer">
+🖥️ Dispositivos IoT 
+<span id="devices-toggle" class="collapse-btn">▼</span>
+<span style="font-size:12px;font-weight:normal;margin-left:8px;color:#787774">(Click para ocultar/mostrar)</span>
+</h3>
+<div id="devices-container" class="devices-container">
+<div class="device-loading">
+<div class="loading-spinner">⏳</div>
+<p>Cargando dispositivos...</p>
+</div>
+</div>
+<hr>
+<h3>📈 Monitoreo</h3>
+<div class="toggle open" onclick="toggle(this)">
+<span class="arrow">▶</span><strong>Sensores de Temperatura</strong>
+<div class="content">
+<div class="table-container">
+<table id="temp-table">
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Temp (°C)</th>
+<th>Humedad (%)</th>
+<th>Presión (hPa)</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody id="temp-data">
+<tr><td colspan="5" class="loading">Cargando datos...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="toggle open" onclick="toggle(this)">
+<span class="arrow">▶</span><strong>Humedad</strong>
+<div class="content">
+<div class="table-container">
+<table id="humidity-table" class="detail-table">
+<tbody id="humidity-data">
+<tr><td colspan="2" class="loading">Cargando datos...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="toggle" onclick="toggle(this)"><span class="arrow">▶</span><strong>Consumo</strong><div class="content">-- W</div></div>
+<div class="toggle" onclick="toggle(this)"><span class="arrow">▶</span><strong>Conectividad</strong><div class="content">Online</div></div>
+<hr>
+<h3>🔔 Alertas</h3>
+<div class="callout gray"><div class="icon">🔕</div><div class="content">Sin alertas activas</div></div>
+<hr>
+<h3>⚙️ Accesos Rápidos</h3>
+<div class="columns">
+<div><h4>Configuración</h4><ul><li><input type="checkbox">Dispositivos</li><li><input type="checkbox">Firmware</li><li><input type="checkbox">Usuarios</li></ul></div>
+<div><h4>Análisis</h4><ul><li><input type="checkbox"><a href="reportes.html" style="text-decoration:none;color:inherit">Reportes mensuales</a></li><li><input type="checkbox">Estadísticas</li><li><input type="checkbox">Exportar</li></ul></div>
+</div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
